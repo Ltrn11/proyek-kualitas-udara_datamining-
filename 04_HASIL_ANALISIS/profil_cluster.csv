@@ -1,0 +1,6 @@
+cluster,profil_cluster_relatif,jumlah_hari,persentase_hari,jumlah_kota_terlibat,polutan_dominan,top_3_kota_dominan,mean_pm2_5,median_pm2_5,mean_pm10,median_pm10,mean_carbon_monoxide,median_carbon_monoxide,mean_nitrogen_dioxide,median_nitrogen_dioxide,mean_sulphur_dioxide,median_sulphur_dioxide,mean_ozone,median_ozone
+0,Pola Relatif Rendah,2508,73.33,36,Semua polutan relatif rendah (di bawah rata-rata global),Denpasar (90); Bengkulu (90); Gorontalo (90),23.46,19.33,26.29,22.32,494.91,388.5,6.09,4.44,3.15,2.09,62.03,61.25
+1,"Pola Partikel, CO & Ozon Tinggi",519,15.18,29,O3 (z=+1.32); CO (z=+0.36),Semarang (83); Pontianak (65); Jambi (55),63.86,53.35,67.61,57.48,1571.27,1095.25,8.92,7.99,9.2,7.83,121.81,113.25
+2,Pola Dominasi NO2 & SO2 Perkotaan,319,9.33,6,SO2 (z=+1.63); NO2 (z=+1.54),Bandung (90); Jakarta (89); Serang (86),67.87,65.25,70.33,67.92,1342.02,1082.0,41.65,39.9,36.04,34.51,89.59,91.5
+3,Pola Episode Polusi Sangat Tinggi,50,1.46,4,CO (z=+5.03); PM10 (z=+3.50),Palangka Raya (40); Palembang (5); Jambi (4),362.93,354.34,368.96,359.98,9613.64,8794.88,45.95,38.47,38.83,32.64,175.83,171.06
+4,Pola Episode Puncak Ekstrem,24,0.7,1,PM2.5 (z=+9.63); PM10 (z=+9.61),Palangka Raya (24),923.98,910.84,929.8,919.92,12034.77,12850.44,156.03,133.45,127.42,98.89,224.85,237.94
