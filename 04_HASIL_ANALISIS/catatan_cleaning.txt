@@ -1,0 +1,45 @@
+CATATAN DATA CLEANING DAN AUDIT KUALITAS DATA
+PROYEK DATA MINING - KELOMPOK 5
+======================================================================
+
+Judul Penelitian:
+Pengelompokan Pola Konsentrasi Polutan Udara pada 38 Ibu Kota Provinsi
+di Indonesia Menggunakan Algoritma K-Means
+
+Sumber Data:
+- Open-Meteo Air Quality API (https://air-quality-api.open-meteo.com/v1/air-quality)
+- Model Atmosfer: CAMS Global (resolusi spasial ~45 km, keluaran model bukan sensor langsung)
+
+Cakupan & Periode Pengamatan:
+- Jumlah lokasi       : 38 titik representatif ibu kota provinsi di Indonesia
+- Periode tanggal     : 2026-08-20 sampai 2026-11-17 (90 hari lokal)
+- Data mentah per jam : 82,080 baris x 20 kolom (dataset_kualitas_udara_raw.csv)
+- Data interval 3 jam : 27,360 baris x 21 kolom (dataset_kualitas_udara_clean.csv)
+- Data agregasi harian: 3,420 baris x 12 kolom (dataset_harian.csv, 8 observasi/hari)
+- Jumlah fitur polutan: 6 (pm2_5, pm10, carbon_monoxide, nitrogen_dioxide, sulphur_dioxide, ozone; satuan ug/m3)
+
+HASIL PEMERIKSAAN KUALITAS (DATA INTERVAL 3 JAM):
+- Missing value pada 6 fitur  : 0
+- Duplikasi (kota, time_utc)  : 0
+- Nilai konsentrasi negatif   : 0
+- Nilai tidak hingga (Inf)    : 0
+- Grid model CAMS unik        : 38 dari 38 lokasi (grid bersama >1 kota: 0)
+- Anomali PM2.5 > PM10        : 1 pengamatan
+  Detail anomali: Palangka Raya (Kalimantan Tengah), waktu lokal 2026-09-21 16:00:00,
+                  PM2.5 = 3255.9 ug/m3, PM10 = 2116.0 ug/m3.
+
+KEPUTUSAN DATA CLEANING & PREPROCESSING:
+1. Format timestamp (UTC dan lokal) serta tipe numerik pada keenam polutan diverifikasi.
+2. Tidak dilakukan imputasi karena tidak ditemukan missing value (0%).
+3. Tidak dilakukan penghapusan duplikat karena tidak ditemukan duplikasi timestamp per kota.
+4. Tidak ditemukan nilai negatif maupun tidak hingga (Inf).
+5. Satu pengamatan anomali (PM2.5 > PM10 di Palangka Raya) diberi penanda kolom
+   'flag_pm25_gt_pm10' dan dipertahankan; nilai asli tidak diubah atau dihapus otomatis.
+6. Nilai ekstrem/outlier berdasarkan IQR tidak dihapus otomatis karena mencerminkan
+   episode lonjakan polusi aktual pada keluaran model CAMS Global.
+7. Agregasi harian menggunakan tanggal lokal (time_local) menghasilkan tepat 3.420 baris
+   lengkap (seluruh baris memiliki tepat 8 titik pengamatan interval 3 jam).
+8. Baseline pemodelan menggunakan 6 fitur polutan dengan StandardScaler
+   (data_terstandardisasi.csv & standard_scaler.pkl); kolom id_pengamatan, provinsi,
+   kota, dan tanggal dipisahkan sebagai metadata (metadata_harian.csv).
+9. Dataset mentah (dataset_kualitas_udara_raw.csv) tetap dipertahankan utuh.
