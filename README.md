@@ -1,11 +1,11 @@
-# Proyek Data Mining — Kelompok 5
+# Proyek Data Mining: Kelompok 5
 ## Pengelompokan Pola Konsentrasi Polutan Udara pada 38 Ibu Kota Provinsi di Indonesia Menggunakan Algoritma K-Means
 
 **Mata Kuliah:** Data Mining (Semester 5)  
 **Anggota Kelompok 5:**
-1. **Samuel** — Pemodelan & Evaluasi K-Means + Laporan Bab III & IV (Pemodelan)
-2. **Andreas** — Analisis & Visualisasi Cluster + Laporan Bab IV (Interpretasi)
-3. **Elpita** — Laporan Akhir (Bab I, II, IV-EDA, V) & Slide Presentasi (PPT)
+1. **Samuel Halasson Lumbantoruan (2405181056):** Pemodelan dan Evaluasi K-Means + Laporan Bab III dan IV (Pemodelan)
+2. **Andreas Nugraha Hutabarat (2405181036):** Analisis dan Visualisasi Cluster + Laporan Bab IV (Interpretasi) + Sampel Manual
+3. **Elvita Khairani Nst (2405181001):** Laporan Akhir (Bab I, II, IV-EDA, V) dan Slide Presentasi (PPT)
 
 ---
 
@@ -14,7 +14,7 @@
 Penelitian ini bertujuan mengelompokkan pola konsentrasi **6 polutan udara** pada **38 titik representatif ibu kota provinsi di Indonesia** selama **90 hari pengamatan** (20 Agustus 2026 – 17 November 2026) menggunakan algoritma **K-Means Clustering** (*Unsupervised Learning*).
 
 ### Spesifikasi Data & Metodologi Utama
-- **Sumber Data:** Open-Meteo Air Quality API — model atmosfer **CAMS Global** (Copernicus Atmosphere Monitoring Service).
+- **Sumber Data:** Open-Meteo Air Quality API, model atmosfer **CAMS Global** (Copernicus Atmosphere Monitoring Service).
 - **Batasan Penting:** Data merupakan **estimasi model atmosfer global** (resolusi spasial ~45 km), **bukan** pembacaan langsung stasiun sensor BMKG/KLHK. Label cluster hasil K-Means adalah **pengelompokan pola relatif dari dataset**, bukan kategori baku kesehatan/ISPU resmi.
 - **6 Fitur Polutan (satuan µg/m³):** `pm2_5`, `pm10`, `carbon_monoxide`, `nitrogen_dioxide`, `sulphur_dioxide`, `ozone`.
 - **Unit Analisis Baseline:** Rata-rata harian per kota (*city-day*) = **38 lokasi × 90 hari = 3.420 baris pengamatan**.
@@ -33,9 +33,9 @@ Penelitian ini bertujuan mengelompokkan pola konsentrasi **6 polutan udara** pad
 | Uji API & Pengumpulan Data 38 Lokasi | **Selesai** | 82.080 baris per jam & 27.360 baris interval 3-jam UTC (`02_DATASET/`). |
 | Audit Kualitas & Cleaning Data | **Selesai** | 0 missing value, 0 duplikasi, 0 nilai negatif, 38 grid unik, 1 anomali ditandai. |
 | Agregasi Harian, EDA & Standardisasi | **Selesai** | `dataset_harian.csv` (3.420 baris), `data_terstandardisasi.csv`, `standard_scaler.pkl`, 5 grafik & 3 tabel EDA. |
-| **Pemodelan & Evaluasi K-Means** | **Berikutnya** | Evaluasi $K=2..8$ (Elbow, Silhouette, DBI), pemilihan $K$ final, `hasil_clustering.csv`. |
-| **Interpretasi & Visualisasi Hasil** | **Belum** | Profil centroid asli (µg/m³), sebaran per kota, grafik & peta di `04_HASIL_ANALISIS/visualisasi/`. |
-| **Laporan Akhir & Presentasi PPT** | **Belum** | Dokumen DOCX di `05_LAPORAN/` dan PPTX di `06_PRESENTASI/`. |
+| **Pemodelan & Evaluasi K-Means** | **Selesai** | Evaluasi K=2 sampai 8 (Elbow, Silhouette, DBI), model final K=5, `hasil_clustering.csv`, `centroid_cluster_asli.csv`. |
+| **Interpretasi & Visualisasi Hasil** | **Selesai** | `profil_cluster.csv`, `proporsi_cluster_per_kota.csv`, 6 grafik (300 DPI) di `04_HASIL_ANALISIS/visualisasi/`. |
+| **Laporan Akhir & Presentasi PPT** | **Selesai** | `05_LAPORAN/Laporan_Penelitian_Kelompok5_final.docx`, `sampel.docx`, dan `06_PRESENTASI/Presentasi_Kelompok5.pptx`. |
 
 ---
 
@@ -59,18 +59,18 @@ PROYEK_KUALITAS_UDARA/
 
 ---
 
-## 4. Pembagian Tugas Kelompok (3 Anggota — Fokus File Proyek di GitHub)
+## 4. Pembagian Tugas Kelompok (3 Anggota, Fokus File Proyek di GitHub)
 
-Pembagian dirancang **seimbang dan adil** untuk sisa pekerjaan di dalam repositori ini. Setiap anggota memegang area folder & file kerja yang jelas sehingga bisa dikerjakan paralel tanpa bentrok (*merge conflict*), namun ketiganya tetap wajib memahami alur keseluruhan.
+Pembagian dirancang **seimbang dan adil** untuk sisa pekerjaan di dalam repositori ini. Setiap anggota memegang area folder dan file kerja yang jelas sehingga bisa dikerjakan paralel tanpa bentrok (*merge conflict*), namun ketiganya tetap wajib memahami alur keseluruhan.
 
-### 1) Samuel — Pemodelan & Evaluasi K-Means + Bab III & IV (Pemodelan)
+### 1) Samuel: Pemodelan dan Evaluasi K-Means + Bab III dan IV (Pemodelan)
 **Folder Kerja di GitHub:** `03_GOOGLE_COLAB/`, `04_HASIL_ANALISIS/`, dan draf di `05_LAPORAN/`.
 
 **Daftar Tugas:**
 1. Melengkapi `04_HASIL_ANALISIS/catatan_cleaning.txt` (ringkasan audit pembersihan data yang sudah ada).
 2. Membuat & menjalankan notebook **`03_GOOGLE_COLAB/03_Pemodelan_KMeans.ipynb`** di Google Colab memakai `data_terstandardisasi.csv` (6 fitur polutan, tanpa `id_pengamatan`):
    - Menguji kandidat jumlah cluster **$K = 2$ sampai $K = 8$** dengan **Elbow Method (SSE/Inertia)**, **Silhouette Score**, **Davies-Bouldin Index (DBI)**, dan mengecek jumlah anggota tiap cluster.
-   - Setelah sepakat memilih $K$ final bersama Andreas & Elpita, melatih model K-Means final dan menyimpan output ke `04_HASIL_ANALISIS/`:
+   - Setelah sepakat memilih $K$ final bersama Andreas & Elvita, melatih model K-Means final dan menyimpan output ke `04_HASIL_ANALISIS/`:
      - `tabel_evaluasi_k.csv`
      - `hasil_clustering.csv` (gabungan `dataset_harian.csv` + label cluster)
      - `centroid_cluster_asli.csv` (hasil `inverse_transform` ke µg/m³)
@@ -84,7 +84,7 @@ Pembagian dirancang **seimbang dan adil** untuk sisa pekerjaan di dalam reposito
 
 ---
 
-### 2) Andreas — Analisis & Visualisasi Cluster + Bab IV (Interpretasi)
+### 2) Andreas: Analisis dan Visualisasi Cluster + Bab IV (Interpretasi)
 **Folder Kerja di GitHub:** `03_GOOGLE_COLAB/`, `04_HASIL_ANALISIS/visualisasi/`, dan draf di `05_LAPORAN/`.
 
 **Daftar Tugas:**
@@ -102,7 +102,7 @@ Pembagian dirancang **seimbang dan adil** untuk sisa pekerjaan di dalam reposito
 
 ---
 
-### 3) Elpita — Laporan Akhir (Bab I, II, IV-EDA, V) & Slide Presentasi (PPT)
+### 3) Elvita: Laporan Akhir (Bab I, II, IV-EDA, V) dan Slide Presentasi (PPT)
 **Folder Kerja di GitHub:** `05_LAPORAN/` dan `06_PRESENTASI/`.
 
 **Daftar Tugas:**
@@ -120,17 +120,17 @@ Pembagian dirancang **seimbang dan adil** untuk sisa pekerjaan di dalam reposito
 
 | Anggota | File Kode / Data | Grafik | Bagian Laporan (`05_LAPORAN/`) | Slide (`06_PRESENTASI/`) |
 |---|---|---|---|---|
-| **Samuel** | `03_Pemodelan_KMeans.ipynb`, `hasil_clustering.csv`, `centroid_cluster_asli.csv`, `catatan_cleaning.txt` | 2 grafik (Elbow/Silhouette & PCA) | Bab III & Bab IV (Pemodelan) | — |
-| **Andreas** | `04_Analisis_dan_Visualisasi_Cluster.ipynb`, `profil_cluster.csv`, `proporsi_cluster_per_kota.csv` | 4 grafik (Profil, 38 Kota, Peta, Tren) | Bab IV (Interpretasi & Pembahasan) | — |
-| **Elpita** | Rangkuman tabel `04_HASIL_ANALISIS/EDA/` | *(memakai grafik EDA & visualisasi)* | Bab I, II, IV (EDA), V, Daftar Pustaka & Gabung Final | `Presentasi_Kelompok5.pptx` (12–14 slide) |
+| **Samuel** | `03_Pemodelan_KMeans.ipynb`, `hasil_clustering.csv`, `centroid_cluster_asli.csv`, `catatan_cleaning.txt` | 2 grafik (Elbow/Silhouette & PCA) | Bab III & Bab IV (Pemodelan) | - |
+| **Andreas** | `04_Analisis_dan_Visualisasi_Cluster.ipynb`, `profil_cluster.csv`, `proporsi_cluster_per_kota.csv` | 4 grafik (Profil, 38 Kota, Peta, Tren) | Bab IV (Interpretasi & Pembahasan) | - |
+| **Elvita** | Rangkuman tabel `04_HASIL_ANALISIS/EDA/` | *(memakai grafik EDA & visualisasi)* | Bab I, II, IV (EDA), V, Daftar Pustaka & Gabung Final | `Presentasi_Kelompok5.pptx` (14 slide) |
 
 ### Alur Kerja Paralel (Tanpa Saling Tunggu di Awal)
 - **Bisa langsung mulai sekarang secara bersamaan:**
   - **Samuel:** Buat `03_Pemodelan_KMeans.ipynb` (uji $K=2..8$) & mulai draf Bab III.
   - **Andreas:** Siapkan kerangka `04_Analisis_dan_Visualisasi_Cluster.ipynb` (kode template grafik & peta dari koordinat `02_DATASET/metadata_pengambilan_38_lokasi.csv`).
-  - **Elpita:** Tulis Bab I, Bab II, Bab IV (bagian EDA dari folder `EDA/`), Daftar Pustaka, dan Slide 1–6 PPT.
+  - **Elvita:** Tulis Bab I, Bab II, Bab IV (bagian EDA dari folder `EDA/`), Daftar Pustaka, dan Slide 1–6 PPT.
 - **Setelah Samuel `push` hasil evaluasi $K$:** Diskusi bertiga untuk menetapkan $K$ final $\rightarrow$ Samuel `push` `hasil_clustering.csv` + 2 grafik + draf Bab III/IV.
-- **Setelah itu:** Andreas `pull` $\rightarrow$ jalankan Notebook 04 + 4 grafik + draf Bab IV interpretasi $\rightarrow$ `push` $\rightarrow$ Elpita `pull` $\rightarrow$ gabungkan laporan final + lengkapi Bab V & Slide 7–12 PPT $\rightarrow$ `push` final.
+- **Setelah itu:** Andreas `pull` $\rightarrow$ jalankan Notebook 04 + 4 grafik + draf Bab IV interpretasi $\rightarrow$ `push` $\rightarrow$ Elvita `pull` $\rightarrow$ gabungkan laporan final + lengkapi Bab V & Slide 7–12 PPT $\rightarrow$ `push` final.
 
 ---
 
@@ -141,7 +141,7 @@ URL Repositori:
 https://github.com/Ltrn11/proyek-kualitas-udara_datamining-.git
 ```
 
-### A. Persiapan Awal (Cukup 1 Kali di Laptop Andreas & Elpita)
+### A. Persiapan Awal (Cukup 1 Kali di Laptop Andreas & Elvita)
 1. Pastikan **Git** sudah terpasang di laptop (cek di terminal/PowerShell dengan `git --version`).
 2. Terima undangan *Collaborator* dari Samuel (cek email GitHub atau notifikasi di website GitHub).
 3. Atur nama & email Git (ganti sesuai akun masing-masing):
@@ -191,7 +191,7 @@ git push origin main
 Contoh format pesan commit yang baik:
 - `git commit -m "[Samuel] Tambah hasil clustering dan centroid asli"`
 - `git commit -m "[Andreas] Tambah 6 grafik visualisasi cluster dan draf Bab III"`
-- `git commit -m "[Elpita] Update Bab I-II laporan dan kerangka slide PPT"`
+- `git commit -m "[Elvita] Update Bab I-II laporan dan kerangka slide PPT"`
 
 ---
 
@@ -200,7 +200,7 @@ File `.docx`, `.pptx`, dan `.ipynb` sulit digabung otomatis oleh Git jika 2 oran
 
 1. **Selalu `git pull` sebelum mulai kerja**, dan langsung `git push` begitu selesai satu bagian.
 2. **Jangan edit file `.docx` atau `.pptx` yang sama secara bersamaan.**
-   - Saat menyusun laporan paralel, simpan dulu di file draf masing-masing (`05_LAPORAN/Bagian_Samuel_Bab3_dan_Modeling.docx`, `05_LAPORAN/Bagian_Andreas_Bab4_Interpretasi.docx`, dan `05_LAPORAN/Laporan_Penelitian_Kelompok5.docx` untuk Elpita). Setelah selesai, Elpita menggabungkannya ke file laporan utama.
+   - Saat menyusun laporan paralel, simpan dulu di file draf masing-masing (`05_LAPORAN/Bagian_Samuel_Bab3_dan_Modeling.docx`, `05_LAPORAN/Bagian_Andreas_Bab4_Interpretasi.docx`, dan `05_LAPORAN/Laporan_Penelitian_Kelompok5_final.docx` untuk Elvita). Setelah selesai, Elvita menggabungkannya ke file laporan utama.
    - Jika memang perlu mengedit file yang sama, cukup kabari dulu di grup WA: *"Aku lagi edit laporan utama ya, tunggu aku push dulu."*
 3. **Tutup dulu Microsoft Word / PowerPoint / Excel** sebelum menjalankan `git pull` atau `git commit` supaya file sementara (`~$...`) tidak mengunci file.
 4. **Jangan pernah menimpa atau menghapus file di `02_DATASET/`** (`dataset_kualitas_udara_raw.csv`, `dataset_harian.csv`, `data_terstandardisasi.csv`, dll.).
